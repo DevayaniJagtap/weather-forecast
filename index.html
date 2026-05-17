@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast | Forecast Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-clear live-clear">
+    <div class="live-weather-bg" aria-hidden="true">
+        <div class="sky-layer sky-gradient"></div>
+        <div class="sky-layer sun-layer"></div>
+        <div class="sky-layer cloud-layer cloud-layer-one"></div>
+        <div class="sky-layer cloud-layer cloud-layer-two"></div>
+        <div class="sky-layer rain-layer"></div>
+        <div class="sky-layer mist-layer"></div>
+        <div class="sky-layer snow-layer"></div>
+        <div class="sky-layer thunder-layer"></div>
+    </div>
+    <div class="page-shell">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+
+        <main class="app-container">
+            <section class="hero-panel">
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">Precision Forecasting</p>
+                        <h1 class="topbar-title">Weather Forecast</h1>
+                    </div>
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span>Live Data</span>
+                    </div>
+                </header>
+
+                <div class="search-card">
+                    <label class="search-label" for="cityInput">Search city</label>
+                    <div class="search-row">
+                        <input type="text" id="cityInput" placeholder="Enter a city like Bangalore or London">
+                        <button id="searchBtn" type="button">Check Weather</button>
+                    </div>
+                    <p class="helper-text">Real-time current conditions powered by OpenWeather.</p>
+                    <p id="errorMsg" class="error-message" aria-live="polite"></p>
+                </div>
+
+                <section id="weatherCard" class="weather-card">
+                    <div class="overview-copy">
+                        <p id="dateLabel" class="date">Saturday, 18 April</p>
+                        <h2 id="cityName" class="city">Bangalore</h2>
+                        <p id="description" class="description">Light rain with comfortable humidity.</p>
+
+                        <div class="temperature-row">
+                            <div class="temperature-stack">
+                                <p id="temp" class="temperature">24&deg;C</p>
+                                <p class="feels-like">Feels like <span id="feelsLike">26&deg;C</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overview-visual">
+                        <div class="icon-wrap">
+                            <img
+                                id="weatherBackdrop"
+                                class="weather-backdrop"
+                                src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1400&q=80"
+                                alt="Weather scene backdrop"
+                            >
+                            <video
+                                id="weatherVideo"
+                                class="weather-video"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                                preload="metadata"
+                            ></video>
+                            <div class="weather-video-overlay"></div>
+                            <img id="weatherIcon" src="https://openweathermap.org/img/wn/10d@4x.png" alt="Current weather icon">
+                        </div>
+                        <div class="mini-insight">
+                            <span>Local time</span>
+                            <strong id="localTime">--:--</strong>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="content-grid">
+                <section class="panel metrics-panel">
+                    <div class="panel-heading">
+                        <p class="eyebrow">Current Metrics</p>
+                        <h3>Atmospheric Details</h3>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <span class="stat-label">Humidity</span>
+                            <strong id="humidity">82%</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">AQI</span>
+                            <strong id="aqiValue">42 - Good</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Visibility</span>
+                            <strong id="visibility">10 km</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-label">Air Pollution</span>
+                            <strong id="airPollution">PM2.5 - 18 ug/m3</strong>
+                        </article>
+                    </div>
+                </section>
+
+                <aside class="panel side-panel">
+                    <div class="panel-heading">
+                        <p class="eyebrow">Snapshot</p>
+                        <h3>Forecast Notes</h3>
+                    </div>
+
+                    <div class="side-card">
+                        <span>Best for</span>
+                        <strong id="outlookTag">Carry an umbrella</strong>
+                        <p>Plan your day with a quick visual summary of the current sky conditions.</p>
+                    </div>
+
+                    <div class="side-card muted weather-focus-card">
+                        <span>Weather Mood</span>
+                        <strong id="weatherMoodTitle">Monsoon Atmosphere</strong>
+                        <p id="weatherMoodText">Rain-ready skies with a cool, cinematic backdrop that adapts to current conditions.</p>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="panel forecast-panel">
+                <div class="panel-heading">
+                    <p class="eyebrow">Weekly Outlook</p>
+                    <h3>5-Day Forecast Preview</h3>
+                </div>
+
+                <div class="forecast-row">
+                    <article class="day-card active">
+                        <span>Sun</span>
+                        <img src="https://openweathermap.org/img/wn/01d.png" alt="Sunny icon">
+                        <strong>28&deg;C</strong>
+                        <p>Clear</p>
+                    </article>
+                    <article class="day-card">
+                        <span>Mon</span>
+                        <img src="https://openweathermap.org/img/wn/02d.png" alt="Partly cloudy icon">
+                        <strong>26&deg;C</strong>
+                        <p>Cloudy</p>
+                    </article>
+                    <article class="day-card">
+                        <span>Tue</span>
+                        <img src="https://openweathermap.org/img/wn/10d.png" alt="Rain icon">
+                        <strong>25&deg;C</strong>
+                        <p>Rain</p>
+                    </article>
+                    <article class="day-card">
+                        <span>Wed</span>
+                        <img src="https://openweathermap.org/img/wn/11d.png" alt="Storm icon">
+                        <strong>22&deg;C</strong>
+                        <p>Storm</p>
+                    </article>
+                    <article class="day-card">
+                        <span>Thu</span>
+                        <img src="https://openweathermap.org/img/wn/01d.png" alt="Sunny icon">
+                        <strong>29&deg;C</strong>
+                        <p>Sunny</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
